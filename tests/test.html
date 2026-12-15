@@ -55,6 +55,8 @@ function run1() {
   check('input hidden after save', $('new-title').hidden);
   check('input cleared after save', $('new-title').value === '');
   check('new habit saved to storage at once', stored().length === 1 && stored()[0].title === 'Drink water');
+  check('checkbox named after habit', rows()[0].querySelector('input').getAttribute('aria-label') === 'Drink water');
+  check('delete button named after habit', rows()[0].querySelector('.delete').getAttribute('aria-label') === 'Delete Drink water');
   check('new row has checkbox, title, delete', !!rows()[0].querySelector('input[type=checkbox]') && !!rows()[0].querySelector('.title') && !!rows()[0].querySelector('.delete'));
 
   add('');

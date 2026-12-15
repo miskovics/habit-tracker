@@ -22,6 +22,7 @@ function render() {
     const checkbox = document.createElement('input');
     checkbox.type = 'checkbox';
     checkbox.checked = habit.status === 'COMPLETE';
+    checkbox.setAttribute('aria-label', habit.title);
     checkbox.addEventListener('change', () => {
       habit.status = checkbox.checked ? 'COMPLETE' : 'INCOMPLETE';
       save();
@@ -34,6 +35,7 @@ function render() {
     const deleteButton = document.createElement('button');
     deleteButton.className = 'delete';
     deleteButton.textContent = 'Delete';
+    deleteButton.setAttribute('aria-label', 'Delete ' + habit.title);
     deleteButton.addEventListener('click', () => {
       habits.splice(index, 1);
       save();
